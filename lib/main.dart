@@ -17,6 +17,8 @@ class MyApp extends StatelessWidget {
   }
 }
 class GameScreen extends StatefulWidget{
+  const GameScreen({super.key});
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
