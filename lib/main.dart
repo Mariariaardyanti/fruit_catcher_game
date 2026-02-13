@@ -1,30 +1,32 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const GameScreen());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class GameScreen extends StatefulWidget {
+  const GameScreen({super.key});
 
   // This widget is the root of your application.
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Fruit Catcher Game',
-    home: const GameScreen(),
-    );
-  }
+  State<GameScreen> createState() =>_GameScreenState();
 }
-class GameScreen extends StatefulWidget{
-  const GameScreen({super.key});
+
+class _GameScreenState extends State<GameScreen> {
+      @override 
+     Void initState(){
+      super.initState();
+     }
+      @override 
+      Widget build(BuildContext context) {
+        return Scaffold(
+          body: Center(
+            child: Text('Game akan ditampilkan disini'),
+          ),
+        );
+      }
+    }
+
   
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text('Game akan ditampilkan disini'),
-      ),
-    );
-  }
-}
