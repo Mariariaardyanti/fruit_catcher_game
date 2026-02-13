@@ -16,14 +16,22 @@ class GameScreen extends StatefulWidget {
 
 class _GameScreenState extends State<GameScreen> {
       @override 
-     Void initState(){
+     Void initState() {
       super.initState();
      }
       @override 
       Widget build(BuildContext context) {
         return Scaffold(
-          body: Center(
-            child: Text('Game akan ditampilkan disini'),
+          body: Stack(
+            children: [
+              Positioned(
+                top: 50,
+                left: 20, 
+                child: Container(
+                  
+                ),
+              )
+            ],
           ),
         );
       }
