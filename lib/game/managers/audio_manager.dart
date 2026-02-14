@@ -23,7 +23,7 @@ class AudioManager {
     try {
       //Preaload all sound effect
       await FlameAudio.audioCache.loadAll([
-        'music / backgruod_music.mp3',
+        'music/background_music.mp3',
         'sfx/collect.mp3',
         'sfx/explosion.mp3',
         'sfx/jump.mp3',
@@ -33,7 +33,18 @@ class AudioManager {
       print('Error initializing audio: $e');
     }
   }
-
+ 
+/// Play background music
+  void playBackgroundMusic() {
+    if (_isMusicEnabled) {
+      try {
+        FlameAudio.bgm.play(
+          'music/background_music.mp3',
+          volume: _musicVolume,
+        );
+      } catch (e) {
+        print('Error playing background music: $e');
+      }
+    }
+  }
 }
-
-///
