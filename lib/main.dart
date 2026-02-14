@@ -1,5 +1,6 @@
 import 'dart:ffi';
 
+import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:week_1/game/fruit_catcher_game.dart';
 
@@ -24,12 +25,13 @@ class _GameScreenState extends State<GameScreen> {
       super.initState();
       game = FruitCatcherGame();
      }
-     
+
       @override 
       Widget build(BuildContext context) {
         return Scaffold(
           body: Stack(
             children: [
+              GameWidget(game: game),
               Positioned(
                 top: 50,
                 left: 20, 
