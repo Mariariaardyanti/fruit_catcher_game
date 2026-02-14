@@ -1,4 +1,5 @@
 import 'package:flame/components.dart';
+import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/gestures.dart';
 
 class AudioManager {
@@ -17,6 +18,22 @@ class AudioManager {
   double get musicVolume => _musicVolume;
   double get sfxVolume => _sfxVolume;
 
-  /// In
+  /// Initializw audio system - preload all audio files
+  Future<void> initialize() async{
+    try {
+      //Preaload all sound effect
+      await FlameAudio.audioCache.loadAll([
+        'music / backgruod_music.mp3',
+        'sfx/collect.mp3',
+        'sfx/explosion.mp3',
+        'sfx/jump.mp3',
+      ]);
+      print('Audio initialized succesfully');
+    } catch(e) {
+      print('Error initializing audio: $e');
+    }
+  }
 
 }
+
+///
