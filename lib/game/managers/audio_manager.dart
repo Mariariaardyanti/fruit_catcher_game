@@ -47,12 +47,22 @@ class AudioManager {
       }
     }
   }
+
   /// Stop background music 
   void stopBackgroundMusic() { 
     try { 
       FlameAudio.bgm.stop(); 
     } catch (e) { 
       print('Error stopping background music: $e'); 
+    } 
+  }
+
+  /// Pause background music 
+  void pauseBackgroundMusic() { 
+    try { 
+      FlameAudio.bgm.pause();
+    } catch (e) {
+      print('Error pausing background music: $e'); 
     } 
   }
 }
