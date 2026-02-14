@@ -137,4 +137,12 @@ class AudioManager {
       resumeBackgroundMusic(); 
     }
   }
+
+  /// Disable music 
+  void disableMusic() { 
+    if (_isMusicEnabled) { 
+      _isMusicEnabled = false; 
+      pauseBackgroundMusic(); 
+    } 
+  }
 }
