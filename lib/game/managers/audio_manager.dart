@@ -129,4 +129,12 @@ class AudioManager {
   void toggleSfx() { 
     _isSfxEnabled = !_isSfxEnabled; 
   }
+
+  /// Enable music 
+  void enableMusic() { 
+    if (!_isMusicEnabled) { 
+      _isMusicEnabled = true; 
+      resumeBackgroundMusic(); 
+    }
+  }
 }
