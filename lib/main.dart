@@ -1,6 +1,7 @@
 import 'dart:ffi';
 
 import 'package:flutter/material.dart';
+import 'package:week_1/game/fruit_catcher_game.dart';
 
 void main() {
   runApp(const GameScreen());
@@ -16,10 +17,14 @@ class GameScreen extends StatefulWidget {
 
 class _GameScreenState extends State<GameScreen> {
   final ValueNotifier<int> counter = ValueNotifier(1);
+  late FruitCatcherGame game;
+
       @override 
      void initState() {
       super.initState();
+      game = FruitCatcherGame();
      }
+     
       @override 
       Widget build(BuildContext context) {
         return Scaffold(
