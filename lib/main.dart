@@ -1,12 +1,12 @@
-import 'dart:ffi';
-
-import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:flame/game.dart';
 import 'package:week_1/game/fruit_catcher_game.dart';
 
-void main() {
-  runApp(const GameScreen());
-}
+void main() async { 
+  WidgetsFlutterBinding.ensureInitialized(); 
+  // Initialize audio 
+  await AudioManager().initialize(); 
+  runApp(const MyApp());}
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
