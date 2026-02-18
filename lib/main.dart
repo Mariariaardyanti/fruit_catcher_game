@@ -63,14 +63,18 @@ class _GameScreenState extends State<GameScreen> {
                 right: 20,
                 child: Row(
                   children: [
-                    IconButton(
-                      icon: const Icon( Icons.music_note, color: Colors.black),
-                      onPressed: () {},
+                    IconButton( 
+                      icon: const Icon(Icons.music_note, color: Colors.black), 
+                      onPressed: () {
+                        AudioManager().toggleMusic();
+                      }, 
+                    ), 
+                    IconButton( 
+                      icon: const Icon(Icons.volume_up, color: Colors.black), 
+                      onPressed: () { 
+                        AudioManager().toggleSfx(); 
+                      }, 
                     ),
-                    IconButton(
-                      icon:  const Icon(Icons.volume_up, color: Colors.black),
-                      onPressed: () {},
-                    )
                   ],
                 ),
               )
