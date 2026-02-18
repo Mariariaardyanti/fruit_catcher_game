@@ -1,6 +1,4 @@
-import 'package:flame/components.dart';
 import 'package:flame_audio/flame_audio.dart';
-import 'package:flutter/gestures.dart';
 
 class AudioManager {
   static final AudioManager _instance = AudioManager._internal();

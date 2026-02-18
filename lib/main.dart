@@ -1,12 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flame/game.dart';
 import 'package:week_1/game/fruit_catcher_game.dart';
+import 'package:week_1/game/managers/audio_manager.dart'; 
 
-void main() async { 
-  WidgetsFlutterBinding.ensureInitialized(); 
-  // Initialize audio 
-  await AudioManager().initialize(); 
-  runApp(const MyApp());}
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize audio
+  await AudioManager().initialize();
+
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(title: 'Fruit Catcher Game', home: const GameScreen());
+  }
+}
+
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -25,6 +38,12 @@ class _GameScreenState extends State<GameScreen> {
       super.initState();
       game = FruitCatcherGame();
      }
+
+     @override 
+     void dispose() { 
+      game.onRemove(); 
+      super.dispose(); 
+    }
 
       @override 
       Widget build(BuildContext context) {
