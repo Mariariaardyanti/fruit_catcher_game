@@ -33,6 +33,10 @@ dependencies:
   flame: ^1.17.0
   flame_audio: ^2.1.6
 
+  aseets:
+  - aseets/audio/music/
+  - aseets/audio/sfx/
+
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
