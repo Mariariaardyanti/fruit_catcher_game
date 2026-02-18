@@ -1,6 +1,7 @@
 import 'package:flame/components.dart';
+import 'package:flame/collisions.dart';
 
-class Basket extends PositionComponent {
+class Basket extends PositionComponent with CollisionCallbacks {
   Basket() : super(size: Vector2(80, 60));
 
   @override
@@ -8,5 +9,6 @@ class Basket extends PositionComponent {
     await super.onLoad();
     position = Vector2(gameRef.size.x / 2, gameRef.size.y - 100);
     anchor = Anchor.center;
+    add(RectangleHitbox());
   }
 }
